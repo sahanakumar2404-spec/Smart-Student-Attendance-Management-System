@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Student Attendance System</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+
+    <div class="sidebar">
+
+        <h2>🎓 AttendSmart</h2>
+
+        <ul>
+            <li onclick="showPage('dashboard')">🏠 Dashboard</li>
+            <li onclick="showPage('students')">👨‍🎓 Students</li>
+            <li onclick="showPage('attendance')">📋 Attendance</li>
+            <li onclick="showPage('reports')">📊 Reports</li>
+        </ul>
+
+        <div class="admin">
+            <h4>Administrator</h4>
+            <p>Admin Account</p>
+        </div>
+
+    </div>
+
+
+    <!-- Main Content -->
+
+    <div class="main">
+
+        <header>
+            <h1 id="pageTitle">Dashboard</h1>
+
+            <button onclick="showPage('students')">
+                + Add Student
+            </button>
+        </header>
+
+
+        <!-- Dashboard -->
+
+        <section id="dashboard" class="page">
+
+            <div class="welcome">
+                <h2>Welcome to AttendSmart 👋</h2>
+                <p>Smart Student Attendance Management System</p>
+            </div>
+
+            <div class="cards">
+
+                <div class="card">
+                    <h3>Total Students</h3>
+                    <h1 id="totalStudents">0</h1>
+                </div>
+
+                <div class="card green">
+                    <h3>Present Today</h3>
+                    <h1 id="presentStudents">0</h1>
+                </div>
+
+                <div class="card red">
+                    <h3>Absent Today</h3>
+                    <h1 id="absentStudents">0</h1>
+                </div>
+
+                <div class="card blue">
+                    <h3>Attendance Rate</h3>
+                    <h1 id="attendancePercentage">0%</h1>
+                </div>
+
+            </div>
+
+            <div class="panel">
+                <h2>Recent Students</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Roll Number</th>
+                            <th>Department</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="recentStudents"></tbody>
+                </table>
+            </div>
+
+        </section>
+
+
+        <!-- Students Page -->
+
+        <section id="students" class="page hidden">
+
+            <div class="panel">
+
+                <h2>Student Management</h2>
+
+                <div class="student-form">
+
+                    <input type="text" id="studentName"
+                        placeholder="Student Name">
+
+                    <input type="text" id="rollNumber"
+                        placeholder="Roll Number">
+
+                    <input type="text" id="department"
+                        placeholder="Department">
+
+                    <select id="year">
+                        <option value="">Select Year</option>
+                        <option>1st Year</option>
+                        <option>2nd Year</option>
+                        <option>3rd Year</option>
+                        <option>4th Year</option>
+                    </select>
+
+                    <input type="email" id="email"
+                        placeholder="Email Address">
+
+                    <button onclick="addStudent()" id="saveButton">
+                        Add Student
+                    </button>
+
+                </div>
+
+                <input type="hidden" id="editId">
+
+                <input type="text" id="searchStudent"
+                    placeholder="Search students..."
+                    oninput="displayStudents()">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Roll Number</th>
+                            <th>Department</th>
+                            <th>Year</th>
+                            <th>Email</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="studentTable"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- Attendance Page -->
+
+        <section id="attendance" class="page hidden">
+
+            <div class="panel">
+
+                <h2>Daily Attendance</h2>
+
+                <label>Select Date:</label>
+
+                <input type="date" id="attendanceDate"
+                    onchange="displayAttendance()">
+
+                <div class="attendance-buttons">
+                    <button onclick="markAllPresent()">
+                        Mark All Present
+                    </button>
+
+                    <button onclick="clearAttendance()">
+                        Clear Attendance
+                    </button>
+                </div>
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Roll Number</th>
+                            <th>Department</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="attendanceTable"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- Reports Page -->
+
+        <section id="reports" class="page hidden">
+
+            <div class="panel">
+
+                <h2>Attendance Reports</h2>
+
+                <label>From Date:</label>
+                <input type="date" id="fromDate">
+
+                <label>To Date:</label>
+                <input type="date" id="toDate">
+
+                <button onclick="generateReport()">
+                    Generate Report
+                </button>
+
+                <button onclick="downloadReport()">
+                    Download CSV
+                </button>
+
+                <div class="cards">
+
+                    <div class="card">
+                        <h3>Present</h3>
+                        <h1 id="reportPresent">0</h1>
+                    </div>
+
+                    <div class="card red">
+                        <h3>Absent</h3>
+                        <h1 id="reportAbsent">0</h1>
+                    </div>
+
+                    <div class="card blue">
+                        <h3>Attendance Rate</h3>
+                        <h1 id="reportPercentage">0%</h1>
+                    </div>
+
+                </div>
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Roll Number</th>
+                            <th>Present</th>
+                            <th>Absent</th>
+                            <th>Percentage</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="reportTable"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
